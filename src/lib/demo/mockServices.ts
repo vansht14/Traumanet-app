@@ -1,38 +1,8 @@
 // TraumaNet - Deterministic Offline Fallback Services
 // Used when Google Cloud AI credentials are mock, offline, or experiencing latency.
 
-import { Vitals, SBARReport, BillAudit, HospitalRecommendation, FamilyPreRegistration } from "@/types";
+import { BillAudit, HospitalRecommendation } from "@/types";
 import { MOCK_HOSPITALS } from "@/data/mockData";
-
-export function generateMockSBAR(vitals: Vitals, notes?: string): SBARReport {
-  const sys = vitals.bloodPressureSystolic || 120;
-  const pulse = vitals.pulseBpm || 80;
-  const spo2 = vitals.spO2Percent || 98;
-  const gcs = vitals.gcsScore || 15;
-
-  let score = 3.5;
-  if (sys < 90) score += 2.5;
-  if (pulse > 115) score += 1.5;
-  if (spo2 < 90) score += 2.0;
-  if (gcs < 13) score += 1.5;
-
-  score = Math.min(10.0, Math.round(score * 10) / 10);
-
-  const notesClean = notes && notes.trim().length > 0 
-    ? notes 
-    : "32yo male, high-speed motorcycle impact on Wardha Road, blunt chest trauma";
-
-  return {
-    situation: `Acute trauma handover: ${vitals.bloodPressureSystolic}/${vitals.bloodPressureDiastolic} mmHg BP, ${vitals.pulseBpm} BPM pulse, ${vitals.spO2Percent}% SpO2. Field notes: "${notesClean}".`,
-    background: "High-energy blunt trauma with rapid field triage. Immediate cervical collar placed, 15L O2 via NRB mask initiated.",
-    assessment: `Trauma Score: ${score}/10 (${score >= 8 ? 'CRITICAL RESUSCITATION' : score >= 5 ? 'EMERGENT' : 'STABLE'}). Risk of tension pneumothorax or internal hemorrhage.`,
-    recommendation: "Hold Level-1 Resuscitation Bay. Prepare 2 units O-Negative blood, chest tube tray (32 Fr), and notify on-call trauma surgeon.",
-    traumaScore: score,
-    generatedAt: new Date().toISOString(),
-    suspectedInjuries: ["Thoracic blunt injury", "Hemopneumothorax", "Cervical hyperextension", "Extremity lacerations"],
-    recommendedSpecialties: ["Trauma Surgery", "Critical Care", "Cardiothoracic", "Orthopedics"],
-  };
-}
 
 export function generateMockBillAudit(hospitalName: string): BillAudit {
   return {
@@ -106,20 +76,4 @@ export function calculateMockHospitalRankings(lat: number, lng: number): Hospita
       isSoftLockable: h.availableIcuBeds > 0,
     };
   }).sort((a, b) => b.matchScore - a.matchScore);
-}
-
-export function generateMockDocumentData(): FamilyPreRegistration {
-  return {
-    patientName: "Rahul Sanjay Sharma",
-    age: 32,
-    gender: "MALE",
-    emergencyContactName: "Pooja Sharma",
-    emergencyContactPhone: "+91 98230 45678",
-    abhaId: "14-8849-2041-9923",
-    insuranceProvider: "Star Health Premier Care",
-    policyNumber: "SH-NAG-2024-8890",
-    preAuthAmount: 50000,
-    status: "VERIFIED",
-    preAuthStatus: "PRE_AUTHORIZED",
-  };
 }
