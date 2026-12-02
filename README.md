@@ -1,5 +1,7 @@
 # TraumaNet — Emergency Trauma Triage & Hospital Routing Platform
 
+**Live Website:** [https://traumanet-app.vercel.app/](https://traumanet-app.vercel.app/)
+
 **TraumaNet** is a Next.js web application for coordinating emergency trauma care across **Paramedics**, **Hospital ER teams**, and **Families** (Nagpur Pilot network). It combines patient vitals assessment, hospital ICU routing, CGHS bill auditing, and real-time demo simulation — and works **out of the box with built-in deterministic fallbacks** (no API key required to run).
 
 ---
@@ -53,5 +55,5 @@ npm run build
 npm run start
 ```
 
-### Deploy Online (1-Click Vercel)
-Import `https://github.com/vansht14/Traumanet-app` on [vercel.com/new](https://vercel.com/new) and click **Deploy** (`vercel.json` is included).
+### Live Deployment
+Hosted on Vercel: **[https://traumanet-app.vercel.app/](https://traumanet-app.vercel.app/)** (`vercel.json` included).
